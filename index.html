@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Kushan Dewmina | Computer Systems, Network Engineering &amp; Software Dev</title>
+  <meta name="description" content="Portfolio of Kushan Dewmina (@devbykushan) — Computer System and Network Engineering & Software Development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#home" class="skip-link visually-hidden">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <canvas id="net-canvas" class="net-canvas"></canvas>
+    <div class="glow glow-top"></div>
+    <div class="glow glow-mid"></div>
+    <div class="grid-backdrop"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary">
+      <a href="#home" class="brand-logo">
+        <span class="brand-bracket">&lt;/&gt;</span>
+        <span id="nav-brand">Kushan</span><span class="brand-dot">.</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="cmd-btn" class="btn-outline-pill hide-sm" aria-label="Open command palette">
+          <span>&#8984;K</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="visually-hidden theme-label-light">Switch to light mode</span>
+          <span class="visually-hidden theme-label-dark">Switch to dark mode</span>
+        </button>
+
+        <a id="resume-btn" href="#contact" class="btn-outline-pill hide-sm">
+          <span>&darr; Resume</span>
+        </a>
+
+        <a href="#contact" class="btn-gradient-pill">Let's Talk</a>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn show-sm" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" x2="20" y1="7" y2="7"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="17" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="hero-section container">
+      <div class="hero-grid">
+        <div class="hero-left reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="availability-text">Available for Freelance Work</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span id="hero-name" class="gradient-text">Kushan Dewmina</span>
+          </h1>
+
+          <p class="hero-role" id="hero-role" aria-live="polite"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn-gradient-pill btn-lg">
+              <span>View My Work &rarr;</span>
+            </a>
+            <a href="#contact" class="btn-dark-pill btn-lg">Let's Talk</a>
+          </div>
+
+          <div class="hero-metrics" id="hero-metrics"></div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="hero-portrait-frame tilt-card animated-border">
+            <div class="sparkle s1" aria-hidden="true">&#10022;</div>
+            <div class="sparkle s2" aria-hidden="true">&#10022;</div>
+            <div id="hero-avatar" class="hero-avatar-box"></div>
+            <div class="terminal-pill" aria-hidden="true">
+              <span class="term-dot"></span>
+              <code>sys.status: ONLINE &middot; OSPF / DOCKER / POSIX</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="mouse-icon" aria-hidden="true"><span class="mouse-wheel"></span></span>
+        <span>SCROLL</span>
+      </a>
+    </section>
+
+    <!-- Dual Kinetic Marquee Divider -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track marquee-outline" id="marquee-top"></div>
+      <div class="marquee-track marquee-gradient" id="marquee-bottom"></div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="about-grid">
+        <div class="about-media reveal">
+          <div class="about-photo-card tilt-card">
+            <div id="about-avatar" class="about-avatar-box"></div>
+            <div class="floating-stat-badge">
+              <strong id="about-badge-val">120+</strong>
+              <span id="about-badge-lbl">Repos shipped</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow">&mdash; ABOUT ME</span>
+          <h2 class="section-heading" id="about-heading"></h2>
+          <div id="about-paragraphs" class="about-paragraphs"></div>
+          <div id="about-stats" class="about-stats-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; SKILLS</span>
+        <h2 class="section-heading">Tools I use to build great products</h2>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; SELECTED WORK</span>
+        <h2 class="section-heading">Projects I'm proud of</h2>
+      </div>
+      <div id="project-filters" class="filter-pills reveal" role="tablist" aria-label="Filter projects by category"></div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; EXPERIENCE</span>
+        <h2 class="section-heading">Where I've worked</h2>
+      </div>
+      <div id="experience-timeline" class="timeline"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; SERVICES</span>
+        <h2 class="section-heading">How I can help</h2>
+      </div>
+      <div id="services-grid" class="services-grid"></div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; TESTIMONIALS</span>
+        <h2 class="section-heading">What clients say</h2>
+      </div>
+      <div id="testimonials-grid" class="testimonials-grid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">&mdash; CONTACT</span>
+        <h2 class="section-heading">Let's build something great</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-intro">Have a project in mind, need a modern website, or just want to say hello? Drop a message and I'll get back within 24 hours.</p>
+
+          <div class="contact-blocks">
+            <div class="contact-block glass-card">
+              <span class="contact-label">Email</span>
+              <a id="contact-email" href="#" class="contact-value">hello@kasun.dev</a>
+            </div>
+            <div class="contact-block glass-card">
+              <span class="contact-label">Location</span>
+              <span id="contact-location" class="contact-value">Colombo, Sri Lanka</span>
+            </div>
+          </div>
+
+          <div id="contact-socials" class="contact-socials"></div>
+        </div>
+
+        <form id="contact-form" class="contact-form glass-card reveal">
+          <div class="field-group">
+            <label for="subject-input">Subject</label>
+            <input type="text" id="subject-input" name="subject" required placeholder="Project inquiry / Collaboration">
+          </div>
+          <div class="field-group">
+            <label for="message-input">Message</label>
+            <textarea id="message-input" name="message" rows="4" required placeholder="Tell me about your project, timeline, and goals..."></textarea>
+          </div>
+          <button type="submit" class="btn-gradient-pill btn-lg full-width">Send Message &#9992;</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-bracket">&lt;/&gt;</span>
+          <span id="footer-brand">Kasun</span><span class="brand-dot">.</span>
+        </a>
+        <p class="footer-desc">Crafting fast, animated, and high-converting web experiences.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-title">QUICK LINKS</h3>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">SKILLS</h3>
+        <ul id="footer-skills" class="footer-skill-pills"></ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Kasun Perera</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floating-wa" href="#" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2a9.97 9.97 0 0 0-8.57 15.1L2 22l5.03-1.32A9.97 9.97 0 1 0 12.03 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.12.08.7-.16 1.38Z"/>
+    </svg>
+  </a>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Command Palette Dialog (Cmd/Ctrl + K) -->
+  <dialog id="cmd-dialog" class="cmd-dialog" aria-label="Quick command palette">
+    <div class="cmd-inner">
+      <div class="cmd-search-row">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" id="cmd-input" placeholder="Type a command or search (e.g. projects, github, theme)..." autocomplete="off">
+        <button type="button" id="cmd-close" class="cmd-esc">ESC</button>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
