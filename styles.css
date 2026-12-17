@@ -262,14 +262,13 @@
     box-shadow: var(--shadow-lg);
   }
 
-  /* 01 · Light Airy Hero */
+  /* 01 · Light Airy Hero with 3D Network Background */
   .hero-band {
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(circle at 80% 25%, rgba(37, 99, 235, 0.09), transparent 48%),
-      radial-gradient(circle at 18% 75%, rgba(79, 70, 229, 0.07), transparent 45%),
-      var(--bg-canvas);
+      linear-gradient(95deg, rgba(248, 250, 252, 0.92) 0%, rgba(248, 250, 252, 0.68) 48%, rgba(238, 242, 255, 0.36) 100%),
+      url("./hero-network-bg.jpg") center right / cover no-repeat;
     color: var(--ink-900);
     padding-block: 68px 48px;
     border-bottom: 1px solid var(--border-hairline);
