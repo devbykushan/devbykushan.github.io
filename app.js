@@ -199,11 +199,33 @@ function renderAll() {
 }
 
 function initInteractions() {
-  // ID Card Flip
+  // Hanging ID Card: cursor-reactive pendulum swing + click-to-flip
   const idCard = document.getElementById("id-card");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hoverCapable = window.matchMedia("(hover: hover)");
+
   idCard.addEventListener("click", () => {
     idCard.classList.toggle("is-flipped");
+    idCard.style.transform = "";
   });
+
+  if (!reduceMotion.matches && hoverCapable.matches) {
+    idCard.addEventListener("pointermove", (e) => {
+      const rect = idCard.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rz = nx * 14;
+      const ry = nx * 18 + (idCard.classList.contains("is-flipped") ? 180 : 0);
+      const rx = -ny * 12;
+      idCard.classList.add("is-hovering");
+      idCard.style.transform = `rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+
+    idCard.addEventListener("pointerleave", () => {
+      idCard.classList.remove("is-hovering");
+      idCard.style.transform = "";
+    });
+  }
 
   // Mobile Menu
   const menuBtn = document.getElementById("mobile-menu-btn");
@@ -234,11 +256,11 @@ function initInteractions() {
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-  // 3D Pointer Tilt & Spotlight Sheen on Work & Service Cards
+  // 3D Pointer Tilt & Spotlight Sheen on Hero, Work, Orbit & Service Cards
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const canHover = window.matchMedia("(hover: hover)");
   document.addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".work-card, .srv-card");
+    const card = e.target.closest(".work-card, .srv-card, .portrait-stage, .orbit-card.is-center");
     if (!card) return;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -247,15 +269,15 @@ function initInteractions() {
     card.style.setProperty("--mouse-y", `${y}px`);
 
     if (!reduce.matches && canHover.matches) {
-      const rx = -((y - rect.height / 2) / (rect.height / 2)) * 4;
-      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+      const rx = -((y - rect.height / 2) / (rect.height / 2)) * 5;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5;
       card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
     }
   });
   document.addEventListener(
     "pointerleave",
     (e) => {
-      const card = e.target.closest?.(".work-card, .srv-card");
+      const card = e.target.closest?.(".work-card, .srv-card, .portrait-stage, .orbit-card.is-center");
       if (card) card.style.transform = "";
     },
     true
