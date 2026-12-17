@@ -1,193 +1,171 @@
 // ============================================================================
-// MY PORTFOLIO CONFIGURATION — Kushan Dewmina (@devbykushan)
+// EDITORIAL PORTFOLIO CONFIGURATION — Kushan Dewmina (@devbykushan)
 // Computer System & Network Engineering | Software Development
 // ============================================================================
 
 export const PROFILE_DATA = {
-  brandLogo: "Kushan",
-  name: "Kushan Dewmina",
+  brandName: "Kushan",
+  fullName: "Kushan Dewmina",
   handle: "@devbykushan",
-  roles: [
-    "Computer Systems & Network Engineer",
-    "Software Developer",
-    "DevOps & Cloud Infrastructure",
-    "POSIX, Java & TypeScript Builder",
-  ],
-  availabilityText: "Computer System & Network Engineering | Software Development",
-  heroBio:
-    "Engineering resilient computer systems, enterprise network topologies, and full-stack software applications — bridging low-level POSIX/C infrastructure with modern cloud and web architectures.",
+  tagline: "Engineering systems that feel effortless.",
+  subtitle:
+    "Computer System & Network Engineering | Software Development — bridging resilient infrastructure, enterprise networks, and modern full-stack software.",
   avatarUrl: "./avatar.jpg",
-  initials: "KD",
-
-  metrics: [
-    { value: "7+", label: "GitHub Repositories" },
-    { value: "Systems", label: "& Network Eng." },
-    { value: "Full Stack", label: "Software Dev" },
-  ],
-
-  marqueeItems: [
-    "Computer Systems Engineering",
-    "Network Architecture",
-    "Software Development",
-    "DevOps & Cloud",
-  ],
-
-  // Contact & Links
   email: "nomithakushandewmina@gmail.com",
+  githubUrl: "https://github.com/devbykushan",
+  linkedinUrl: "https://www.linkedin.com/in/kushan-dewmina-086191364/",
   location: "Sri Lanka · Available Globally",
-  whatsappNumber: "94771234567",
-  whatsappMessage: "Hi Kushan! I saw your portfolio and would like to discuss a project.",
-  resumeUrl: "#projects",
 
-  socials: [
-    { id: "github", name: "GitHub", url: "https://github.com/devbykushan" },
-    { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/in/kushan-dewmina-086191364/" },
-    { id: "x", name: "X / Twitter", url: "https://x.com" },
-    { id: "globe", name: "GitHub Profile", url: "https://github.com/devbykushan" },
-  ],
-
-  // About Section
   about: {
-    heading: "Bridging low-level systems & networks with modern software",
-    badgeValue: "7+",
-    badgeLabel: "Public Repos",
     paragraphs: [
-      "I'm Kushan Dewmina (@devbykushan), specializing in Computer System and Network Engineering alongside Full-Stack Software Development.",
-      "From designing Multi-Area OSPF enterprise networks and POSIX socket telemetry tools in C to shipping containerized Flask/MySQL applications with Jenkins CI/CD on AWS EC2, I enjoy working across the entire technology stack.",
-      "My goal is to build software and infrastructure that are secure, observable, and engineered for real-world performance.",
+      "I'm Kushan Dewmina, focused on Computer System and Network Engineering alongside Full-Stack Software Development. I love taking complex technical problems and turning them into fast, reliable, human-centered systems.",
+      "From multi-threaded C socket monitors and Multi-Area OSPF enterprise networks to containerized Flask/MySQL cloud deployments and TypeScript web apps, every layer is built with precision.",
     ],
-    stats: [
-      { value: "Systems", label: "C / POSIX / Linux" },
-      { value: "Networks", label: "OSPF / VLANs / Security" },
-      { value: "Software", label: "TS / Java / Docker" },
-    ],
+    badgeRole: "Systems, Networks & Software",
+    badgeQuote: "Ideas in motion.",
   },
 
-  // Skills (5x2 Grid)
-  skills: [
-    { name: "C & POSIX", desc: "Sockets, pthreads & UDP telemetry", level: 90, icon: "layers" },
-    { name: "Cisco Networking", desc: "OSPF, VLANs, NAT/PAT & L2 Security", level: 92, icon: "globe" },
-    { name: "Java", desc: "OOP & enterprise applications", level: 88, icon: "code" },
-    { name: "TypeScript & JS", desc: "Modern full-stack web apps", level: 90, icon: "braces" },
-    { name: "React & Next.js", desc: "Interactive frontend systems", level: 87, icon: "atom" },
-    { name: "Flask & Node.js", desc: "REST APIs & backend services", level: 86, icon: "server" },
-    { name: "Docker & Jenkins", desc: "CI/CD pipelines & AWS EC2", level: 88, icon: "wind" },
-    { name: "MySQL & SQL", desc: "Relational data modeling", level: 86, icon: "git" },
-    { name: "HTML5 & CSS3", desc: "Accessible, animated UI", level: 94, icon: "palette" },
-    { name: "Git & GitHub", desc: "Version control & collaboration", level: 92, icon: "github" },
+  tools: [
+    { name: "C & POSIX", sub: "Sockets & Pthreads", color: "#0ea5e9", glyph: "C" },
+    { name: "Cisco", sub: "OSPF & VLANs", color: "#0284c7", glyph: "NET" },
+    { name: "Java", sub: "Enterprise OOP", color: "#ea580c", glyph: "JV" },
+    { name: "TypeScript", sub: "Type-Safe Web", color: "#2563eb", glyph: "TS" },
+    { name: "React", sub: "Modern UI", color: "#06b6d4", glyph: "RE" },
+    { name: "Docker", sub: "Containers & CI", color: "#1d4ed8", glyph: "DK" },
+    { name: "AWS EC2", sub: "Cloud Hosting", color: "#d97706", glyph: "AWS" },
+    { name: "GitHub", sub: "Open Source", color: "#18181b", glyph: "GIT" },
   ],
 
-  // Projects with Category Filters (Real Repos from github.com/devbykushan)
-  projectCategories: ["All", "Systems", "Networking", "DevOps", "Software"],
-  projects: [
+  orbitProjects: [
     {
-      title: "RemoteOps System Monitor",
-      category: "Systems",
-      description: "Remote system monitoring & management tool in C using POSIX sockets, pthreads, binary file transfers, and real-time UDP telemetry.",
-      tags: ["C", "POSIX Sockets", "Pthreads", "UDP"],
-      gradient: "linear-gradient(135deg, #06b6d4, #0f766e)",
-      liveUrl: "https://github.com/devbykushan/remoteops-system-monitor",
-      repoUrl: "https://github.com/devbykushan/remoteops-system-monitor",
+      title: "RemoteOps Monitor",
+      tag: "C · POSIX Sockets",
+      summary: "Multi-threaded system monitor with binary transfers and real-time UDP telemetry.",
+      accent: "#5c1919",
+      url: "https://github.com/devbykushan/remoteops-system-monitor",
     },
     {
-      title: "TechNova Enterprise Network",
-      category: "Networking",
-      description: "Enterprise network design and implementation in Cisco Packet Tracer featuring Multi-Area OSPF, VLANs, NAT/PAT, and Layer 2 Security.",
-      tags: ["Cisco", "Multi-Area OSPF", "VLANs", "L2 Security"],
-      gradient: "linear-gradient(135deg, #3b82f6, #6366f1)",
-      liveUrl: "https://github.com/devbykushan/TechNova-Enterprise-Network",
-      repoUrl: "https://github.com/devbykushan/TechNova-Enterprise-Network",
+      title: "TechNova Network",
+      tag: "Cisco · OSPF · VLANs",
+      summary: "Enterprise network architecture with Multi-Area OSPF, NAT/PAT, and L2 Security.",
+      accent: "#1e293b",
+      url: "https://github.com/devbykushan/TechNova-Enterprise-Network",
     },
     {
-      title: "Two-Tier DevOps App",
-      category: "DevOps",
-      description: "Two-tier Flask + MySQL web application with Docker Compose, automated Jenkins CI/CD pipeline, and AWS EC2 deployment.",
-      tags: ["Docker", "Jenkins", "AWS EC2", "Flask + MySQL"],
-      gradient: "linear-gradient(135deg, #6366f1, #a855f7)",
-      liveUrl: "https://github.com/devbykushan/two-tier-devops-app",
-      repoUrl: "https://github.com/devbykushan/two-tier-devops-app",
+      title: "Two-Tier DevOps",
+      tag: "Docker · Jenkins · AWS",
+      summary: "Automated Flask + MySQL CI/CD pipeline deployed cleanly on AWS EC2.",
+      accent: "#3b1725",
+      url: "https://github.com/devbykushan/two-tier-devops-app",
     },
     {
       title: "Dewmina Super Line",
-      category: "Software",
-      description: "Real-time Bus Ticket Reservation & Fleet Management Platform (Live Showcase).",
-      tags: ["Full Stack", "Real-Time", "Fleet Management"],
-      gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
-      liveUrl: "https://github.com/devbykushan/dewmina-superline",
-      repoUrl: "https://github.com/devbykushan/dewmina-superline",
-    },
-    {
-      title: "Universal Product Review Platform",
-      category: "Software",
-      description: "Modern TypeScript product review and discovery platform with clean component architecture.",
-      tags: ["TypeScript", "Web App", "UI/UX"],
-      gradient: "linear-gradient(135deg, #8b5cf6, #ec4899)",
-      liveUrl: "https://github.com/devbykushan/universal-product-review-platform",
-      repoUrl: "https://github.com/devbykushan/universal-product-review-platform",
-    },
-    {
-      title: "Real Estate Agent & Appointment System",
-      category: "Software",
-      description: "Java-based real estate agent discovery and client appointment scheduling system.",
-      tags: ["Java", "OOP", "System Design"],
-      gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
-      liveUrl: "https://github.com/devbykushan/RealEstateAgentFinderAndAppointmentSystem",
-      repoUrl: "https://github.com/devbykushan/RealEstateAgentFinderAndAppointmentSystem",
+      tag: "Full Stack · Real-Time",
+      summary: "Real-time bus ticket reservation and fleet management web platform.",
+      accent: "#18181b",
+      url: "https://github.com/devbykushan/dewmina-superline",
     },
   ],
 
-  // Experience & Focus Timeline
-  experience: [
+  workProjects: [
     {
-      period: "2025 – Present",
-      role: "Computer Systems, Networking & Full-Stack Dev",
-      company: "Independent Engineering (@devbykushan)",
-      summary: "Architecting full-stack web platforms, containerized Flask/MySQL cloud deployments on AWS EC2, and automated Jenkins CI/CD pipelines.",
-      tags: ["TypeScript", "Docker", "AWS EC2", "Jenkins"],
+      title: "Dewmina Super Line",
+      category: "Full-Stack Platform",
+      desc: "Real-time bus ticket reservation & fleet management platform built for live operations.",
+      tags: ["Web App", "Real-Time", "Fleet"],
+      gradient: "linear-gradient(135deg, #4a1414, #8b2635)",
+      url: "https://github.com/devbykushan/dewmina-superline",
     },
     {
-      period: "2023 – 2025",
-      role: "Systems Programming & Network Architecture",
-      company: "Core Engineering Projects",
-      summary: "Built multi-threaded C network monitors with POSIX sockets/UDP telemetry, Java enterprise systems, and Multi-Area OSPF topologies.",
-      tags: ["C / POSIX", "Java", "Cisco OSPF", "VLANs"],
+      title: "RemoteOps System Monitor",
+      category: "Systems Engineering",
+      desc: "Remote monitoring tool in C using POSIX sockets, pthreads, and real-time UDP telemetry.",
+      tags: ["C", "POSIX", "Pthreads", "UDP"],
+      gradient: "linear-gradient(135deg, #1e293b, #0f172a)",
+      url: "https://github.com/devbykushan/remoteops-system-monitor",
+    },
+    {
+      title: "TechNova Enterprise Network",
+      category: "Network Architecture",
+      desc: "Cisco Packet Tracer enterprise topology with Multi-Area OSPF, VLANs, NAT/PAT & L2 security.",
+      tags: ["Cisco", "OSPF", "VLANs"],
+      gradient: "linear-gradient(135deg, #312e81, #1e1b4b)",
+      url: "https://github.com/devbykushan/TechNova-Enterprise-Network",
+    },
+    {
+      title: "Two-Tier DevOps App",
+      category: "DevOps & Cloud",
+      desc: "Flask + MySQL app with Docker Compose, Jenkins CI/CD automation, and AWS EC2 deployment.",
+      tags: ["Docker", "Jenkins", "AWS EC2"],
+      gradient: "linear-gradient(135deg, #3b1725, #6b2137)",
+      url: "https://github.com/devbykushan/two-tier-devops-app",
+    },
+    {
+      title: "Universal Product Review",
+      category: "Web Software",
+      desc: "TypeScript product review and discovery platform with clean component architecture.",
+      tags: ["TypeScript", "UI/UX"],
+      gradient: "linear-gradient(135deg, #1f2937, #374151)",
+      url: "https://github.com/devbykushan/universal-product-review-platform",
+    },
+    {
+      title: "Real Estate Appointment System",
+      category: "Java Application",
+      desc: "Java-based real estate agent finder and client appointment scheduling system.",
+      tags: ["Java", "OOP", "Scheduling"],
+      gradient: "linear-gradient(135deg, #451a03, #78350f)",
+      url: "https://github.com/devbykushan/RealEstateAgentFinderAndAppointmentSystem",
     },
   ],
 
-  // Services (3x2 Grid)
+  wallCards: [
+    { title: "POSIX Sockets", sub: "Low-Level C", tone: "dark" },
+    { title: "Multi-Area OSPF", sub: "Enterprise Routing", tone: "burgundy" },
+    { title: "Docker & Jenkins", sub: "Automated CI/CD", tone: "dark" },
+    { title: "TypeScript UI", sub: "Modern Web", tone: "cream" },
+    { title: "AWS EC2 Cloud", sub: "Production Ops", tone: "burgundy" },
+    { title: "Java Systems", sub: "Clean Architecture", tone: "dark" },
+  ],
+
   services: [
-    { title: "System & Network Engineering", desc: "Enterprise network topologies, VLAN segmentation, OSPF routing, and L2 security." },
-    { title: "Full-Stack Software Development", desc: "End-to-end web applications in TypeScript, React, Java, and Flask." },
-    { title: "DevOps & Cloud Automation", desc: "Dockerized workloads, Jenkins CI/CD pipelines, and AWS EC2 deployments." },
-    { title: "Low-Level & Socket Systems", desc: "Multi-threaded C tooling, POSIX networking, and real-time telemetry." },
-    { title: "Database & API Architecture", desc: "Structured MySQL schemas, RESTful APIs, and scalable backend logic." },
-    { title: "Modern UI/UX Engineering", desc: "Responsive, accessible interfaces with smooth hardware-accelerated motion." },
-  ],
-
-  // Testimonials / Endorsements
-  testimonials: [
     {
-      name: "Sarah Whitfield",
-      title: "Founder, Horizon Labs",
-      quote: "Strong engineering mindset from infrastructure up to the UI. Delivered our platform cleanly and ahead of schedule.",
-      initials: "SW",
+      title: "System & Network Engineering",
+      desc: "Enterprise topologies, VLAN segmentation, Multi-Area OSPF routing, NAT/PAT, and Layer 2 security.",
+      variant: "burgundy",
     },
     {
-      name: "Daniel Reyes",
-      title: "Product Lead, Verve AI",
-      quote: "Rare combination of networking/systems depth and modern frontend craft. Deployment and performance were rock solid.",
-      initials: "DR",
+      title: "Full-Stack Software Dev",
+      desc: "End-to-end web applications in TypeScript, React, Java, and Flask engineered for speed and clarity.",
+      variant: "burgundy",
     },
     {
-      name: "Amelia Ross",
-      title: "Creative Director, Studio K",
-      quote: "Clear communication, fast iteration, and a polished final product that elevated our entire online presence.",
-      initials: "AR",
+      title: "DevOps & Cloud Automation",
+      desc: "Dockerized workloads, Jenkins CI/CD pipelines, and resilient AWS EC2 deployments.",
+      variant: "cream",
+    },
+    {
+      title: "Low-Level & Telemetry Tools",
+      desc: "Multi-threaded C tooling, POSIX socket communication, and real-time UDP monitoring.",
+      variant: "cream",
     },
   ],
 
-  footerSkills: [
-    "C / POSIX", "Cisco OSPF", "Java", "TypeScript", "React",
-    "Flask", "MySQL", "Docker", "Jenkins", "AWS EC2",
+  faqs: [
+    {
+      q: "What areas do you specialize in?",
+      a: "I work across Computer System & Network Engineering (Cisco OSPF/VLANs, C/POSIX systems, Linux) and Full-Stack Software Development (TypeScript, React, Java, Flask, Docker, AWS).",
+    },
+    {
+      q: "Are you available for freelance or collaborative projects?",
+      a: "Yes — I'm open to software development, DevOps/cloud setup, network architecture, and interactive web portfolio or product builds.",
+    },
+    {
+      q: "Where can I inspect your source code?",
+      a: "All of my public repositories — including RemoteOps, TechNova Enterprise Network, Two-Tier DevOps App, and Dewmina Super Line — are available on github.com/devbykushan.",
+    },
+    {
+      q: "How can we get in touch quickly?",
+      a: "You can email me directly at nomithakushandewmina@gmail.com or connect with me on LinkedIn via the links below.",
+    },
   ],
 };
