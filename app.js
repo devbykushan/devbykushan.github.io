@@ -63,7 +63,7 @@ function renderAll() {
     ...orbitItems.map((proj, idx) => {
       const card = document.createElement("article");
       card.className = "orbit-card";
-      card.style.background = `linear-gradient(155deg, ${proj.accent}, #0d0c0e)`;
+      card.style.background = `linear-gradient(155deg, ${proj.accent}, #ffffff)`;
       card.innerHTML = `
         <span class="orbit-tag">${proj.tag}</span>
         <div>
@@ -90,6 +90,16 @@ function renderAll() {
     orbitIndex = (orbitIndex + 1) % orbitItems.length;
     updateOrbit();
   });
+
+  // Auto-rotate Orbit every 4.8s when not reduced-motion
+  let orbitTimer = null;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    orbitTimer = setInterval(() => {
+      orbitIndex = (orbitIndex + 1) % orbitItems.length;
+      updateOrbit();
+    }, 4800);
+    orbitContainer.addEventListener("mouseenter", () => clearInterval(orbitTimer));
+  }
 
   // Work Carousel
   const workTrack = document.getElementById("work-track");
@@ -153,7 +163,7 @@ function renderAll() {
     })
   );
 
-  // FAQ Accordion
+  // FAQ Accordion with smooth grid-rows transition
   document.getElementById("faq-list").replaceChildren(
     ...PROFILE_DATA.faqs.map((item, idx) => {
       const wrap = document.createElement("div");
@@ -165,14 +175,13 @@ function renderAll() {
       btn.innerHTML = `<span>${item.q}</span><span class="faq-plus" aria-hidden="true">+</span>`;
 
       const panel = document.createElement("div");
-      panel.className = "faq-panel";
-      panel.hidden = idx !== 0;
-      panel.textContent = item.a;
+      panel.className = `faq-panel${idx === 0 ? " is-open" : ""}`;
+      panel.innerHTML = `<div class="faq-panel-inner"><p>${item.a}</p></div>`;
 
       btn.addEventListener("click", () => {
         const expanded = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!expanded));
-        panel.hidden = expanded;
+        panel.classList.toggle("is-open", !expanded);
       });
 
       wrap.append(btn, panel);
@@ -222,6 +231,10 @@ function initInteractions() {
   const navAnchors = [...document.querySelectorAll(".nav-links a")];
 
   const updateSection = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+
     let active = bands[0];
     for (const band of bands) {
       if (window.scrollY >= band.offsetTop - 180) active = band;
