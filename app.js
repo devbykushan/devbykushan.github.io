@@ -13,28 +13,56 @@ function renderAll() {
     })
   );
 
-  // Tools Dock
+  // Tools Orbital Ring (6 icons revolving in a true circle like the video)
   const noteEl = document.getElementById("tool-active-note");
-  document.getElementById("tools-dock").replaceChildren(
-    ...PROFILE_DATA.tools.map((tool, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tool-tile";
-      btn.style.setProperty("--tool-delay", `${i * 180}ms`);
-      btn.innerHTML = `
-        <span class="tool-glyph" style="background:${tool.color}">${tool.glyph}</span>
-        <span class="tool-name">${tool.name}</span>
-      `;
-      const showNote = () => {
-        noteEl.textContent = `${tool.name} — ${tool.sub}`;
-      };
-      btn.addEventListener("mouseenter", showNote);
-      btn.addEventListener("click", showNote);
-      return btn;
-    })
-  );
+  const toolsDock = document.getElementById("tools-dock");
+  const ringTools = PROFILE_DATA.tools.slice(0, 6);
 
-  // 3D Orbit Carousel
+  const glow = document.createElement("div");
+  glow.className = "orbit-ring-glow";
+  const readout = document.createElement("div");
+  readout.className = "orbit-center-readout";
+  readout.innerHTML = `<strong>${ringTools[0].name}</strong><span>${ringTools[0].sub}</span>`;
+
+  const toolEls = ringTools.map((tool, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tool-tile";
+    btn.setAttribute("aria-label", `${tool.name} — ${tool.sub}`);
+    btn.innerHTML = `<span class="tool-glyph" style="background:${tool.color}">${tool.glyph}</span>`;
+    const selectTool = () => {
+      noteEl.textContent = `${tool.name} — ${tool.sub}`;
+      readout.innerHTML = `<strong>${tool.name}</strong><span>${tool.sub}</span>`;
+    };
+    btn.addEventListener("mouseenter", selectTool);
+    btn.addEventListener("click", selectTool);
+    return { btn, baseDeg: i * 60 };
+  });
+
+  toolsDock.replaceChildren(glow, readout, ...toolEls.map((t) => t.btn));
+
+  let ringAngle = 0;
+  let ringPaused = false;
+  toolsDock.addEventListener("mouseenter", () => { ringPaused = true; });
+  toolsDock.addEventListener("mouseleave", () => { ringPaused = false; });
+
+  const reduceRing = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const animateRing = () => {
+    const radius = toolsDock.clientWidth < 310 ? 108 : 128;
+    if (!ringPaused && !reduceRing.matches) {
+      ringAngle = (ringAngle + 0.25) % 360;
+    }
+    toolEls.forEach(({ btn, baseDeg }) => {
+      const rad = ((baseDeg + ringAngle) * Math.PI) / 180;
+      const x = Math.cos(rad) * radius;
+      const y = Math.sin(rad) * radius;
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+    requestAnimationFrame(animateRing);
+  };
+  requestAnimationFrame(animateRing);
+
+  // 3D Cylindrical Drum Carousel (Ideas in orbit — matches video Image 2)
   let orbitIndex = 0;
   const orbitContainer = document.getElementById("orbit-cards");
   const orbitItems = PROFILE_DATA.orbitProjects;
@@ -48,15 +76,16 @@ function renderAll() {
       if (offset < -total / 2) offset += total;
 
       const abs = Math.abs(offset);
-      const tx = offset * 260;
-      const tz = -abs * 130;
-      const ry = -offset * 16;
-      const scale = Math.max(0.76, 1 - abs * 0.12);
+      const angle = offset * 34;
+      const tx = Math.sin((angle * Math.PI) / 180) * 340;
+      const tz = (Math.cos((angle * Math.PI) / 180) - 1) * 260;
+      const ry = -angle;
+      const scale = offset === 0 ? 1.02 : Math.max(0.76, 1 - abs * 0.1);
 
       card.classList.toggle("is-center", offset === 0);
-      card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+      card.style.transform = `translateX(${tx.toFixed(1)}px) translateZ(${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) scale(${scale})`;
       card.style.zIndex = String(10 - abs);
-      card.style.opacity = abs > 2 ? "0" : String(1 - abs * 0.2);
+      card.style.opacity = abs > 2 ? "0" : String(1 - abs * 0.16);
     });
   };
 
@@ -64,9 +93,11 @@ function renderAll() {
     ...orbitItems.map((proj, idx) => {
       const card = document.createElement("article");
       card.className = "orbit-card";
-      card.style.background = `linear-gradient(155deg, ${proj.accent}, #ffffff)`;
       card.innerHTML = `
-        <span class="orbit-tag">${proj.tag}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="orbit-num">0${idx + 1}</span>
+          <span class="orbit-tag">${proj.tag}</span>
+        </div>
         <div>
           <h3>${proj.title}</h3>
           <p style="margin-top:10px;">${proj.summary}</p>
@@ -82,6 +113,19 @@ function renderAll() {
     })
   );
   updateOrbit();
+
+  // Drag-to-rotate support on 3D Orbit Carousel
+  let dragStartX = null;
+  orbitContainer.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; });
+  orbitContainer.addEventListener("pointerup", (e) => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(dx) > 35) {
+      orbitIndex = (orbitIndex + (dx < 0 ? 1 : -1) + orbitItems.length) % orbitItems.length;
+      updateOrbit();
+    }
+  });
 
   document.getElementById("orbit-prev").addEventListener("click", () => {
     orbitIndex = (orbitIndex - 1 + orbitItems.length) % orbitItems.length;
