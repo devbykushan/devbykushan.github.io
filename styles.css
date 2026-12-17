@@ -676,7 +676,16 @@
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.3s ease;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease,
+      border-color 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .orbit-card.is-center {
+    border-color: var(--border-accent);
+    box-shadow: 0 28px 60px rgba(37, 99, 235, 0.16);
   }
 
   .orbit-card h3 {
@@ -750,6 +759,7 @@
   }
 
   .work-card {
+    position: relative;
     flex: 0 0 min(360px, 84vw);
     border-radius: 24px;
     overflow: hidden;
@@ -758,13 +768,50 @@
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.3s ease;
+  }
+
+  .work-card::after,
+  .srv-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(37, 99, 235, 0.1),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .work-card:hover::after,
+  .srv-card:hover::after {
+    opacity: 1;
   }
 
   .work-card:hover {
-    transform: translateY(-6px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-lg);
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-600);
+    transition: gap 0.22s ease;
+  }
+
+  .work-card:hover .work-link,
+  .orbit-card:hover .work-link {
+    gap: 9px;
   }
 
   .work-thumb {
@@ -911,6 +958,8 @@
   }
 
   .srv-card {
+    position: relative;
+    overflow: hidden;
     border-radius: 22px;
     padding: 30px;
     min-height: 185px;
@@ -919,7 +968,7 @@
     justify-content: space-between;
     border: 1px solid var(--border-hairline);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
   }
 
   .srv-card:hover {

@@ -48,14 +48,15 @@ function renderAll() {
       if (offset < -total / 2) offset += total;
 
       const abs = Math.abs(offset);
-      const tx = offset * 210;
-      const tz = -abs * 120;
-      const ry = -offset * 18;
+      const tx = offset * 260;
+      const tz = -abs * 130;
+      const ry = -offset * 16;
       const scale = Math.max(0.76, 1 - abs * 0.12);
 
+      card.classList.toggle("is-center", offset === 0);
       card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
       card.style.zIndex = String(10 - abs);
-      card.style.opacity = abs > 2 ? "0" : String(1 - abs * 0.22);
+      card.style.opacity = abs > 2 ? "0" : String(1 - abs * 0.2);
     });
   };
 
@@ -124,12 +125,19 @@ function renderAll() {
   );
 
   const slideWork = (dir) => {
-    const maxIndex = Math.max(0, PROFILE_DATA.workProjects.length - 2);
-    workOffset = Math.min(maxIndex, Math.max(0, workOffset + dir));
+    const maxIndex = Math.max(0, PROFILE_DATA.workProjects.length - 3);
+    workOffset = workOffset + dir;
+    if (workOffset > maxIndex) workOffset = 0;
+    if (workOffset < 0) workOffset = maxIndex;
     workTrack.style.transform = `translateX(-${workOffset * 382}px)`;
   };
   document.getElementById("work-prev").addEventListener("click", () => slideWork(-1));
   document.getElementById("work-next").addEventListener("click", () => slideWork(1));
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const workTimer = setInterval(() => slideWork(1), 5200);
+    workTrack.addEventListener("mouseenter", () => clearInterval(workTimer));
+  }
 
   // Never Stand Still Marquee Wall
   const buildWallRow = (id, items) => {
@@ -211,11 +219,12 @@ function initInteractions() {
     });
   });
 
-  // Scroll Reveal
+  // Scroll Reveal with smooth stagger
   const revealObs = new IntersectionObserver(
     (entries) => {
-      entries.forEach((e) => {
+      entries.forEach((e, idx) => {
         if (e.isIntersecting) {
+          e.target.style.transitionDelay = `${(idx % 4) * 70}ms`;
           e.target.classList.add("is-visible");
           revealObs.unobserve(e.target);
         }
@@ -224,6 +233,33 @@ function initInteractions() {
     { threshold: 0.12 }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+
+  // 3D Pointer Tilt & Spotlight Sheen on Work & Service Cards
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canHover = window.matchMedia("(hover: hover)");
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".work-card, .srv-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty("--mouse-x", `${x}px`);
+    card.style.setProperty("--mouse-y", `${y}px`);
+
+    if (!reduce.matches && canHover.matches) {
+      const rx = -((y - rect.height / 2) / (rect.height / 2)) * 4;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+    }
+  });
+  document.addEventListener(
+    "pointerleave",
+    (e) => {
+      const card = e.target.closest?.(".work-card, .srv-card");
+      if (card) card.style.transform = "";
+    },
+    true
+  );
 
   // Section Counter & Active Nav
   const bands = [...document.querySelectorAll("[data-label]")];

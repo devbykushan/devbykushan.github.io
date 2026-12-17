@@ -65,6 +65,13 @@ export const PROFILE_DATA = {
       accent: "#f1f5f9",
       url: "https://github.com/devbykushan/dewmina-superline",
     },
+    {
+      title: "Real Estate System",
+      tag: "Java · OOP Architecture",
+      summary: "Real estate agent discovery and client appointment scheduling platform.",
+      accent: "#e0e7ff",
+      url: "https://github.com/devbykushan/RealEstateAgentFinderAndAppointmentSystem",
+    },
   ],
 
   workProjects: [
