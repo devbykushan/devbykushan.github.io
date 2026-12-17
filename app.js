@@ -93,6 +93,9 @@ function renderAll() {
     ...orbitItems.map((proj, idx) => {
       const card = document.createElement("article");
       card.className = "orbit-card";
+      card.style.background = proj.gradient;
+      card.style.setProperty("--card-badge", proj.badgeBg);
+      card.style.setProperty("--card-accent", proj.accentColor);
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="orbit-num">0${idx + 1}</span>
